@@ -3,7 +3,6 @@ const bodyParser = require("body-parser");
 const jwt = require("jsonwebtoken");
 
 
-//  THIS LINE WAS MISSING IN YOUR FILE
 const app = express();
 
 
@@ -12,16 +11,12 @@ app.use(bodyParser.json());
 
 const PORT = 4000;
 const SECRET_KEY = "mysecret123";
-
-
-// Fake users (no DB)
 const users = [
   { id: 1, username: "admin", password: "1234" },
   { id: 2, username: "user", password: "abcd" }
 ];
 
 
-// LOGIN
 app.post("/login", (req, res) => {
   const { username, password } = req.body;
 
@@ -46,8 +41,6 @@ app.post("/login", (req, res) => {
   res.json({ token });
 });
 
-
-// JWT Middleware
 function verifyToken(req, res, next) {
   const header = req.headers["authorization"];
 
@@ -69,16 +62,16 @@ function verifyToken(req, res, next) {
 }
 
 
-// Protected Route
+
 app.get("/dashboard", verifyToken, (req, res) => {
   res.json({
-    message: "Welcome Dashboard",
+    message: "lelcome Dashboard",
     user: req.user
   });
 });
 
 
-// Start Server
+
 app.listen(PORT, () => {
   console.log(`Server Security running on port ${PORT}`);
 });
